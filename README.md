@@ -2,14 +2,7 @@
 
 Analysis code for **"DNA methylation landscape during tail regeneration in the garden slug *Deroceras laeve*"**
 
-Rafael Lopez Tellez, Wilbert Gutiérrez-Sarmiento, Minerva S. Trejo Arellano, Diego Alfredo Brito Domínguez, Javan Okendo,
-Shawn M. Burgess, Alfredo Varela Echavarría and Jerónimo R. Miranda Rodríguez.
-
-## What this repository reproduces
-
-The eight analysis steps behind the figures, tables and numbers of the manuscript, from the WGBS and PacBio HiFi
-methylation calls and the RNA-seq gene counts onward. It holds code only. The jobs write their tables, objects and
-figures into each step folder; those outputs are not tracked in git.
+The analysis is the code used for analysis in the paper.
 
 ## Layout
 
@@ -28,7 +21,7 @@ supp_data/               Data S1 to S5 of the manuscript
 
 Every figure file the manuscript includes and the script that writes it.
 
-| Figure | Figure file in the manuscript (`.svg`) | Script |
+| Figure | Figure file (`.svg`) | Script |
 |---|---|---|
 | Fig. 1 | `01_genome_toolkit/figures/main/fig1a_dinucleotide_freq`  | `01_genome_toolkit/scripts/01_genome_toolkit.R` |
 | Fig. 1 | `01_genome_toolkit/figures/main/fig1e_mollusc_cpg_oe`  | `01_genome_toolkit/scripts/01_genome_toolkit.R` |
