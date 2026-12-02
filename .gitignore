@@ -1,0 +1,21 @@
+# outputs written by the jobs: the repository tracks code only
+*/data/*
+*/objects/*
+*/figures/*
+[0-9][0-9]_*/sessionInfo_*.txt
+logs/*
+!**/.gitkeep
+# heavy or local files
+*.fastq*
+*.fq*
+*.bam
+*.bai
+*.sam
+*.bw
+*.rds
+*.RData
+.Rhistory
+*.out
+*.err
+_from_cluster/
+*/dataset/

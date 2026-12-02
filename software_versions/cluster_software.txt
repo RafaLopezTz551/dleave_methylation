@@ -1,0 +1,16 @@
+Software the launchers take from the Fenix cluster
+
+R: /opt/apps/r/4.4.1-studio/bin/Rscript (R 4.4.1); package versions per step are in sessionInfo_<step>.txt, written by each script when it last ran.
+
+Environment modules loaded by the launchers:
+  01_genome_toolkit: diamond/2.1.0 mafft/7.299 trimal/1.2 iqtree3/3.0.1
+  02_landscape: none
+  03_promoters: none
+  04_TEs: none
+  05_differential: none
+  06_decoupling: none
+  07_wgcna: none
+  08_motifs: none
+
+Tools read by path from /mnt/data/alfredvar/rlopezt/meth_paper/tools: HMMER (hmmscan, hmmsearch), Pfam-A, HOMER (findMotifsGenome.pl), JASPAR2024 sqlite, KEGG pathway tables.
+BLAST+: /opt/apps/blast+/2.13.0/bin
