@@ -9,8 +9,7 @@ Shawn M. Burgess, Alfredo Varela Echavarría and Jerónimo R. Miranda Rodríguez
 
 The eight analysis steps behind the figures, tables and numbers of the manuscript, from the WGBS and PacBio HiFi
 methylation calls and the RNA-seq gene counts onward. It holds code only. The jobs write their tables, objects and
-figures into each step folder; those outputs are not tracked in git. Read mapping and methylation calling are described
-in the Methods of the manuscript and are not repeated here.
+figures into each step folder; those outputs are not tracked in git.
 
 ## Layout
 
@@ -25,21 +24,9 @@ software_versions/       R session information per step and the cluster software
 supp_data/               Data S1 to S5 of the manuscript
 ```
 
-| Step | Purpose | Reads the outputs of | Requested (CPUs, memory, wall time) |
-|---|---|---|---|
-| `01_genome_toolkit` | CpG composition of the D. laeve genome, the DNA methylation toolkit it encodes and expresses in tail, CpG depletion across mollusks, tail differential expression, and the transcription factor motif library used by step 08. The last sections recheck the UHRF and DNMT1 domains (RING finger) and draw the domain figure. | - | 8, 96G, 16:00:00 |
-| `02_landscape` | Baseline methylome: methylation per sample, chromosome and genomic region, its relation to gene expression (gene bodies, TSS, gene segments), and the agreement between PacBio HiFi and WGBS. | 01 | 4, 96G, 12:00:00 |
-| `03_promoters` | Promoter CpG classes (HCP, ICP, LCP): does D. laeve have CpG island promoters, and does promoter methylation track expression by class? Human GRCh38 is the positive control. | 01, 02 | 2, 64G, 12:00:00 |
-| `04_TEs` | Transposable element methylation by class, age (Kimura divergence) and location (gene overlapping or intergenic), on the PacBio HiFi body wall methylome and the WGBS tail methylomes. | 01, 02 | 2, 48G, 12:00:00 |
-| `05_differential` | Differential methylation after tail amputation: DMPs and DMRs (DSS), the label-swap null, their genomic regions and genes, and enrichment tests. | 01, 02 | 2, 128G, 48:00:00 |
-| `06_decoupling` | Methylation versus expression: baseline gene body methylation against expression, and differential methylation against differential expression. | 01, 02, 03, 05 | 2, 48G, 24:00:00 |
-| `07_wgcna` | Coexpression network (WGCNA) and enrichment of differential methylation in its modules and hubs. | 01, 02, 03, 05 | 16, 96G, 24:00:00 |
-| `08_motifs` | UMRs and LMRs (MethylSeekR) and transcription factor motif enrichment (monaLisa, HOMER) at LMRs, promoter classes, UMR promoters and DMRs. | 01, 02, 03, 05 | 16, 128G, 24:00:00 |
+## Figures
 
-## Figure to script
-
-Every figure file the manuscript includes and the script that writes it (paths from the repository root). Each script
-lists its manuscript figures in `PAPER_FIGURES` and writes only those files.
+Every figure file the manuscript includes and the script that writes it.
 
 | Figure | Figure file in the manuscript (`.svg`) | Script |
 |---|---|---|
@@ -102,7 +89,6 @@ lists its manuscript figures in `PAPER_FIGURES` and writes only those files.
 | Fig. S16 | `08_motifs/figures/supplementary/figS8_promoter_weber_gc`  | `08_motifs/scripts/08_motifs.R` |
 | Fig. S17 | `03_promoters/figures/supplementary/figS3_ap2_domain`  | `03_promoters/scripts/03_promoters.R` |
 
-(c) No script in this repository writes this file.
 
 ## Data availability
 
@@ -123,16 +109,6 @@ The code was written for, and runs on, the Fénix cluster (LAVIS-UNAM, SLURM).
 cd dleave_methylation          # the repository root
 bash run_all.slurm             # submits steps 01 to 08; each starts when the previous one has finished without error
 ```
-
-A single step: `sbatch 03_promoters/jobs/03_promoters.slurm`, from the repository root, with `logs/` present.
-The launchers take the repository root from the folder the job is submitted from.
-
-Inputs are read from absolute paths on the cluster. Each such line in the scripts and launchers carries the comment
-`cluster path: edit to run elsewhere`, and the header of every script says how many there are.
-
-One input of step 05 is optional: the OMArk list of conserved proteins without annotation. When that file is
-absent, the two conserved-unknown columns of `05_differential/data/biotype_annotation_feature_counts.tsv` are empty and
-`conserved_unknown_dmp_dmr.tsv` is not written. The manuscript does not report this set.
 
 ## Software and hardware
 
