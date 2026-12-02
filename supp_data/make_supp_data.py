@@ -11,7 +11,7 @@
 #          01_genome_toolkit/data/jaspar_ortholog_bridge.tsv, tf_dlaeve_guide.tsv, dbd_identity.tsv,
 #          tf_orthology_funnel.tsv, tree_coortholog_clades.tsv; Cis-BP family thresholds  (Data S4)
 #          03_promoters/data/promoter_weber_classification.tsv, promoter_methylation_per_gene.tsv,
-#          01_genome_toolkit/data/gene_de_tail.tsv                                         (Data S5)
+#          promoter_meth_vs_expression.tsv                                                 (Data S5)
 # Output:  supp_data/Data_S1_human_promoter_class_GO_KEGG.tsv
 #          supp_data/Data_S2_WGCNA_sweep_and_length_adjusted_enrichment.xlsx
 #          supp_data/Data_S3_DMP_DMR_GO_KEGG_by_direction.xlsx
@@ -162,9 +162,10 @@ workbook("Data_S4_JASPAR_motif_to_Dlaeve_assignment.xlsx", [
     ("tree_coortholog_clades", ("01_genome_toolkit", "data", "tree_coortholog_clades.tsv")),
     ("cisbp_family_thresholds", (THRESH,))])
 
-# ---- Data S5: promoter CpG class, pooled promoter methylation and expression per gene (steps 03, 01) ---
+# ---- Data S5: promoter CpG class, pooled promoter methylation and expression per gene (step 03) --------
 # One row per protein-coding promoter of promoter_weber_classification.tsv, in that order. Promoters with
-# no covered CpG are "no_coverage"; baseMean is NA for genes absent from the DESeq2 table (not expressed).
+# no covered CpG are "no_coverage". baseMean is the mean normalised count of section [5] of 03_promoters.R
+# (column mean_expr); it is NA for promoters without coverage and for genes below the expression filter.
 def table(path, key, cols):
     rows = read_tsv(path)
     idx = [rows[0].index(c) for c in [key] + cols]
@@ -173,7 +174,7 @@ def table(path, key, cols):
 cls = read_tsv(src("03_promoters", "data", "promoter_weber_classification.tsv"))
 ci = [cls[0].index(c) for c in ("gene_id", "weber_class", "max_oe", "whole_oe")]
 meth = table(src("03_promoters", "data", "promoter_methylation_per_gene.tsv"), "gene_id", ["mean_meth", "n_cpg"])
-expr = table(src("01_genome_toolkit", "data", "gene_de_tail.tsv"), "gene_id", ["baseMean"])
+expr = table(src("03_promoters", "data", "promoter_meth_vs_expression.tsv"), "gene_id", ["mean_expr"])
 name = "Data_S5_promoter_class_methylation.tsv"
 n_rows = 0
 with open(os.path.join(OUT, name), "w", newline="", encoding="utf-8") as fh:
